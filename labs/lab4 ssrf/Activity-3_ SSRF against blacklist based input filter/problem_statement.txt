@@ -1,0 +1,27 @@
+Activity-3: SSRF against blacklist based input filter
+
+Activity-3: SSRF against blacklist based input filter
+Objective: Access admin page present on local server and abuse its functionality
+
+Problem Statement:
+
+When you attempt this activity, the cLab app will start a container with a web application running at http://localhost:30000. You can access the site via your web browser. Use Login credentials: "Laksh:SecretPwd!"
+
+The website has an SSRF vulnerability. Find where the vulnerability is and abuse it to visit an admin panel hosted on the local server(http://localhost:30000/v1/admin). In the admin panel, you will notice that you can add/delete users for the website. Extend the attack further and delete user "Neha"
+
+This is similar to the earlier activity, except that there are some defenses in the form of blacklisting in place. The blacklisted words are: ['127.0.0.1', '127.0.0.1:30000', '::1', 'localhost', 'localhost:30000', 'admin', 'delete', 'adduser']. You need to overcome the defenses here.
+
+Guidance:
+
+Try to follow the same process as in activity 1 and also use the same URL that worked, to launch SSRF. You will now notice that it will not work, saying that the URL is blacklisted.
+You now have to overcome the defense both when accessing the admin panel i.e. http://localhost:30000/v1/admin as well as when deleting the user.
+Some kind of encoding is needed to overcome the defense!
+Submission:
+
+Submit the URL you used to access the admin page as well as the URL you used to delete the user in the exploit.txt file.
+Submit the flag in flag.txt available in "/home/labDirectory".
+Click evaluate to verify the submissions. Post this, make a submission, select local directory and submit.
+
+
+
+

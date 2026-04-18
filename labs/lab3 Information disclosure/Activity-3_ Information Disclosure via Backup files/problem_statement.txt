@@ -1,0 +1,34 @@
+Activity-3: Information Disclosure via Backup files
+
+Activity-3: Information Disclosure via Backup files
+Objective: Obtain sensitive information present in backup files
+
+Flag format: FLAG{...}
+
+Problem Statement:
+
+ 
+
+When you attempt this activity, the cLab app will start a container with a web application running at http://websec-bodhi.duckdns.org:30000. You can access the site via your web browser. Use Login credentials: "Laksh:SecretPwd!"
+
+This activity could make use of ZAP as well for fuzzing to speed up discovery. You can access ZAP at http://localhost:30004/zap/.
+
+Your goal is to login as an "admin" user to get a flag. But to login, you need an admin password. Maybe it is available in some backup dump?
+
+Guidance:
+
+ 
+
+A few hints to help you out are as below:
+
+Where can you possibly find a list of backup folders?
+Once you discover such a list, note not all folders you discovered may be accessible still (web admin may have removed some folders later). But, once you find the list, you can use ZAP to enumerate through the folders to see what is accessible? 
+When using ZAP, be sure to disable HUD, visit the web site at http://localhost:30000 and then enable foxyproxy. 
+Construct a URL and visit it via browser to see if you can access the backup folder yourself first. This visit will result in a GET request in ZAP, and you can use that request to fuzz. Follow the same steps for fuzzing as before, except use Type as Strings and cut/paste the list under contents. 
+Based on response code determine which folder(s) is worth exploring more
+Go through the files in the folder and see if one of them reveals the admin password
+ Submission 
+
+Submit all flags you find via "flag.txt" available in "/home/labDirectory". (Order of flags does not matter)
+Submit the answers of the questions asked in "answers.txt" file by replacing "<ANSWER-HERE>" for each question.
+Click evaluate to verify the submissions. Post this, make a submission, select local directory and submit.

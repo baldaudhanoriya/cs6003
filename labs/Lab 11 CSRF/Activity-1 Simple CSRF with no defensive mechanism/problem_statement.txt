@@ -1,0 +1,26 @@
+Activity-1: Simple CSRF with no defensive mechanism
+When you attempt this activity, the cLab app will start a container with a web application running at http://localhost:30000. You can access the site via your web browser. Use Login credentials: "Laksh:SecretPwd!"
+
+In CSRF attacks, there is an attacker website where the attacker hosts a payload which when clicked by the victim user when browsing will cause some damage to the victim user wrt some genuine website (referred to as victim website) in which the victim has an account. 
+
+We have provided an exploit server here as well. The role of the exploit server here is to mimic a victim visiting the attacker website. The payload that launches the CSRF attack needs to be specified in the exploit server (under body, rest fields you can ignore). The payload can be specified in the form of only relevant html/javascript code (no need to enter other code/tags like <head> , <body> etc, that we will take care). Based on the entered payload, we will construct an attacker web page with the payload and simulate a victim (an administrator no less :-) who will then visit the page and get attacked. We will also check if indeed the victim was attacked the way intended! The exploit server is available http://localhost:30001/
+
+Now, what should the CSRF attack target? In this activity, it is essentially changing the victims email address on the victim website to that of the attackers, in the hope that the attacker can then potentially take over the victims account on the victim website, since forgotten password tokens, links etc are managed via emails. The victim website is http://localhost:30000. And the relevant page inside is http://localhost:30000/userDetails/, accessible when you click on username on the top bar. There is an update email field, where one can change their email address. Explore this page, including seeing what requests are being sent, what are the headers included etc (via firefox developer tools). Based on this exploration, construct a CSRF payload which when hosted on the exploit server, will change the admins email address to whatever you like. Remember we are simulating an admin visiting the attacker website via the exploit server, you can assume admin is already logged in the victim website.
+
+Note there are no defenses in the form of CSRF token present in this exercise.
+
+Guidance:
+
+In the exploit server, deliver to victim is mainly simulating admin accessing the attacker website, while view exploit will cause your own browser to visit the page (you are launching the attack against yourself). Try the attack first against yourself to verify correctness (check if your email has been updated).
+ To find out what payload to use, you need to explore the relevant page well (http://localhost:30000/userDetails/). See what requests are being sent, what are the headers included etc (via firefox developer tools). Since we are using the same website (localhost:30000) for many labs, cookies/token across labs will tend to accumulate. For this lab, it would be a good idea to delete all cookies before you start exploration. You can do this by accessing storage on firefox developer tools, select cookies, then the relevant web site and right click to delete all. 
+To construct a CSRF payload, you need to identify what is the URL end point to target and what are the fields you need to pass on to achieve the end goal. Basically boils down to creating a form and filling it with relevant fields and autosubmitting the form via javascript.
+Note: To view the flag, you have to move back from the exploit server to the main web application hosted at localhost:30000/ (open it in another tab).
+
+
+Submission 
+
+
+
+Once your payload successfully changes the email of "admin" user, the web-application will give you a flag, submit it via "/home/labDirectory/flag.txt".
+
+Also submit your exact exploit in "/home/labDirectory/exploit.txt"

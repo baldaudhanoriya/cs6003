@@ -1,0 +1,24 @@
+Activity-1: Information Disclosure via comments
+
+Activity-1: Information Disclosure via comments
+Objective: Obtain sensitive information left by developers in comments
+
+Flag format: FLAG{...}
+
+Problem Statement:
+
+When you attempt this activity, the cLab app will start a container with a web application running at http://localhost:30000. You can access the site via your web browser. Use Login credentials: "Laksh:SecretPwd!"
+
+Your task is to find 5 flags hidden in the application. Think of these flags as some sensitive information accidentally leaked by the developers.
+
+Guidance:
+
+A few hints to help you out are as below:
+
+Firefox developer tools, specifically Page inspector, Style editor and Debugger should be useful. Be sure to use the search field.
+Look at all relevant HTML files, CSS files, javascript files as well as robots.txt
+Submission:
+
+Submit all 5 flags you find via "flag.txt" available in "/home/labDirectory". (Order of flags does not matter)
+Submit all 5 exact URLs where you found these flags in "urls.txt" available in "/home/labDirectory". (Order of URLs does not matter)
+Click evaluate to verify the submissions. Post this, make a submission, select local directory and submit.

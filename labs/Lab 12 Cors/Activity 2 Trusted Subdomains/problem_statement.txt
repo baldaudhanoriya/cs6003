@@ -1,0 +1,50 @@
+Activity-2: Trusted subdomains
+
+
+Objective: Exploit flawed implementation of CORS to retrieve sensitive information
+
+Credentials for testing: "Laksh:SecretPwd!"
+
+Problem Statement:
+
+
+
+This activity is similar in spirit to earlier activity but with some significant changes. This lab is a bit complicated, go through guidance carefully before attempting this lab.
+
+
+
+The victim website is "app.bodhitree.com:30000" (it was localhost:30000 earlier), but the behavior is same as before i.e. one of the endpoints here has CORS enabled and will pass on some sensitive info (userid). However, unlike earlier activity, the end point has a better CORS implementation , where it maintains a whitelist which allows only subdomains of bodhitree.com under access-control-allow-origin.
+
+
+
+Given above, an attacker cannot easily launch the attack, the request to the CORS enabled endpoint has to come from some valid subdomain. This implies that some page within this website or hosted on related subdomains has to have some other vulnerability , XSS for example. In this case, you can inject malicious javascript into that page via XSS and then that javascript can trigger a request to the victim CORS enabled endpoint (this request will originate from whitelisted subdomain) and the response will be made available by browser to the malicious javascript which can then send it to some attacker endpoint.
+
+
+
+To solve the lab, first identify the XSS endpoint which is vulnerable. Based on this, craft JavaScript code that uses CORS to contact the right api endpoint to get some sensitive information and then dumps the response (which contains admin userid etc) to the attacker website console (which is nothing but the exploit-server console), whose logs you can access via "http://localhost:30001/log". The lab is solved when you successfully log the response to the log file, you will then get a flag.
+
+
+
+
+
+Guidance:
+
+In order to enable whitelist of sub-domains, we had to use some valid domain, and hence *.bodhitree.com. However the website corresponding to these domains are still running locally. So, we have to map these domains to local IP. For this,
+If in linux, edit "/etc/hosts" file as a root user (sudo) and add the line 127.0.0.1  app.bodhitree.com course.bodhitree.com at the top.
+If in windows, edit as administrator file C:\Windows\System32\drivers\etc\hosts and add the same line as above.
+Post this explore how the user-id is being fetched. This is similar to the earlier activity. Identify the specific api-end point to get user id.
+Check its CORS capability. Things are a bit convoluted here due to the way browsers work here. 
+Much like in activity 1, select the specific request which is fetching the userid, right click and select edit and resend. Here add a new header called origin and in value
+First type a random URL (say http://www.example.com) and send. You will not see any CORS headers in reply. Maybe because the referrer field is still in the same domain.
+Type value as http://app.bodhitree.com:30000, this should invoke the right CORS response and you should see the headers. This shows CORS is implemented.
+Now determine where an XSS vulnerability exists and check if it works. Hint: It is reflected XSS. 
+Based on above, craft an exploit involving javascript to first inject XSS and as part of the injection, contact the vulnerable end point and then dump the resulting response to the log endpoint of the exploit server (something along the lines of location='/log?key='+this.responseText;). Be sure to include credentials in the request.
+Note view exploit may throw an error, but that doesnt mean exploit did not work, check via access logs to see if logs capture what is intended.
+Post this, deliver to victim, if you do this successfully, you should see a flag in the access logs
+
+
+Submission:
+
+
+
+Submit the flag you found in the logs via "/home/labDirectory/flag.txt". Also submit your exact exploit in "/home/labDirectory/exploit.txt"

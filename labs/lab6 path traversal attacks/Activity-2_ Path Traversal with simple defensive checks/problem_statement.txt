@@ -1,0 +1,23 @@
+Activity-2: Path Traversal with simple defensive checks
+
+Activity-2: Path Traversal with simple defensive checks
+Objective: Obtain sensitive information via path traversal with some simple safeguards
+
+Problem Statement:
+
+When you attempt this activity, the cLab app will start a container with a web application running at http://localhost:30000. You can access the site via your web browser. Use Login credentials: "Laksh:SecretPwd!"
+
+This website has a simple path traversal vulnerability. Leverage the vulnerability to read the "/etc/passwd" file and display it on the web page. Once the file is displayed, you will get a secret flag.
+
+This is similar to the earlier activity, except that the page has some simple defenses in place. That is, if you tried the solution that worked in earlier activity here, it will block that URL and will not display the file. You need to overcome the defenses. 
+
+Guidance:
+
+There are two defenses in place, what they are and how to overcome, for you to figure out :-) 
+Submission:
+
+Submit the payload you used to read the "/etc/passwd" file in exploit.txt
+Submit the flag in flag.txt available in "/home/labDirectory".
+Click evaluate to verify the submissions. Post this, make a submission, select local directory and submit.
+
+

@@ -1,0 +1,24 @@
+Activity-3: Fuzzing via ZAP
+
+Problem Statement:
+Fuzzing is a testing technique used to find security vulnerabilities and bugs in software applications. It involves providing invalid, unexpected, or random data inputs to a computer program with the intention of causing it to crash, behave unexpectedly, or expose security vulnerabilities. 
+
+When you attempt this activity, the cLab app will start two services in a container. One is the ZAP service running at http://localhost:30004/zap/ , one is a web application running at http://websec-bodhi.duckdns.org:30000. You can access them all via your web browser.
+
+You must have noticed by now that the web-application uses the "page" variable to navigate around the web-application. For Example: If you need to go to "student" page then it would be http://websec-bodhi.duckdns.org:30000?page=student
+
+ZAP can be used to uncover hidden pages via fuzzing. Your task is to fuzz this variable to find the hidden web-page. For this you are also given a wordlist in the lab directory. 
+
+Guidance:
+
+See 
+
+https://docs.google.com/document/d/1205wSsJm40Y5T2isv7VCJl9Wt0cnvgE3Gj5A43InEW8/edit?usp=sharing
+
+Submission:
+
+Once you find the hidden web-page, you will also get the flag (Format: flag{...}). Submit the flag in flag.txt file available in your lab directory. And click evaluate to verify the submissions. Post this, make a submission, select local directory and submit. 
+
+Supporting Materials:
+
+https://samedesilva.medium.com/how-to-use-fuzzing-feature-in-owasp-zap-2-9-0-48df6a89bef8

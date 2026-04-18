@@ -1,0 +1,31 @@
+Activity-2: Storage Tab of Firefox developer tool
+
+Objective: Learn usage of storage tab of firefox developer tool
+
+Problem Statement
+
+When you attempt this activity, the cLab app will start a container with a web application running at http://localhost:30000. You can access the site via your web browser. Use Login credentials: "Laksh:SecretPwd!"
+
+This is a demonstration of the storage tab of the firefox developer tool. To solve this lab, use storage inspector to answer following questions
+
+1. Clear all cookies. Load the `login` page. You will see only 1 cookie now. Write the Name of cookie in `first_cookie.txt
+
+2. Now on the `login` page, clear the above cookie too, do not refresh and try to login. What is the status code when you try to login? (Recall network monitor). Write the status code in `status_code.txt`
+
+3. Now load the `login` page again, use credentials to `login`. Notice that there is a new cookie `sessionid` present now, this is used to maintain your session with the backend. What is the value of `SameSite` attribute for this cookie? Write in `sessionid_SameSite.txt`. 
+
+4. Find the flag in cookies. Write the Value of flag in `flag1.txt`.
+
+5. Create a new cookies named with key "secret-cookie" and value "getflag" and refresh the page. submit the new flag in "flag2.txt"
+
+Submission
+
+Enter the answers in the relevant files and click evaluate to grade your solution. Post this, make a submission, select local directory and submit.
+
+ 
+
+Reference: 
+
+https://firefox-source-docs.mozilla.org/devtools-user/storage_inspector/index.html
+
+Samesite: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#samesitesamesite-value

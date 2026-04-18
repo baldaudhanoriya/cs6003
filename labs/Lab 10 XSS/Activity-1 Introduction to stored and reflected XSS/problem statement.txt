@@ -1,0 +1,38 @@
+Activity-1: Introduction to stored and reflected XSS
+Objective: Understand stored and reflected XSS and the differences therein
+
+Problem Statement:
+
+When you attempt this activity, the cLab app will start a container with a web application running at http://localhost:30000. You can access the site via your web browser. Use Login credentials: "Laksh:SecretPwd!"
+
+In XSS attacks, there are two roles one has to play. One is that of the attacker launching the attack and the other is that of the victim (end-user who is accessing the victim website and is affected, by say having his/her cookies stolen!)
+
+You will assume the role of the attacker here and explore the website and do the homework to determine how to launch the attack and what payload to use to launch the attack. Post this, we have provided an exploit-server. The attacker (i.e. you) can specify via the exploit server what URL victim (browser) should access. And based on this, internally, we will simulate a victim (an administrator no less :-) who will then access the URL and get attacked. We will also check if indeed the victim was attacked the way intended! The exploit server is available "http://localhost:30000/exploit-server"
+
+PART-1 (Reflected XSS):
+
+Enter any course and then participants. This page has a search feature. Exploit this search feature to launch an XSS attack, where an alert box with the words "hacked" will pop for the victim when he/she visits the URL. Your task is to construct an appropriate URL and specify it in the exploit server. Post submit, you should get a flag.
+
+PART-2 (Stored XSS):
+
+Enter any course and then grades. This page has a comment feature, which lets you comment on your grades. Exploit this comment feature to launch an XSS attack, where an alert box with the words "hacked" will pop for the victim when he/she visits the URL. Your task is to construct an appropriate URL and specify it in the exploit server. 
+
+PART-3 (Stealing Cookie):
+
+Your goal is to use any of the XSS you identified above to steal "admin" user's cookie. In fact you should try to do this with both, though you will get the flag once one of them succeeds. Your task is to construct an appropriate URL and specify it in the exploit server. Note, exploit server mimics admin action i.e. admin will visit the URL you constructed. However when the admin visits the URL and the cookie gets stolen, it has to be sent somewhere i.e. to some server under the attacker's control. We have also provided you with such a server. In your container terminal use the following command: "python3 -m http.server 30001". This will launch a server which listens on 30001 port and displays whatever it receives. 
+
+Your job is to construct the URL you type in the exploit server in such a way that not only will it steal the cookie but also send it to your server (running on localhost) listening on the specified port.The stolen cookie will contain the third flag for you to submit.
+
+Guidance:
+
+Part-1 and Part-2 are rather straightforward. Experiment with the payload against yourself first. Once you see the alert yourself, then copy the relevant URL to the exploit server and submit it to get flags.
+Note that javascript code you inject may not be visible on the webpage. This is because it is being interpreted as javascript. You can use page inspector to see that indeed it got embedded in html.
+Reg part-3, your javascript code instead of popping an alert has to steal the cookie(s) of whoever visits the page. And further pass it to some attacker server.
+Try using the payloads available in this medium writeup: https://pswalia2u.medium.com/exploiting-xss-stealing-cookies-csrf-2325ec03136e
+So, first, open a pop up terminal and be sure to type python3 -m http.server 30001 to start the server listening on port 30001 to receive the cookie. 
+Now on your own page, craft the payload so that once page loads and javascript executes, you should see your own cookie sent to the server (server will display whatever it receives). You can use a page inspector to see how the javascript is embedded.
+Then use the right URL in the exploit server and click submit so that the admins cookie gets sent to the http server. This should reveal the flag.
+Submission:
+
+Each part you do above will have a separate flag, submit those flags in "/home/labDirectory/flag.txt" in new lines.
+Also submit the exploits in "/home/labDirectory/part1.txt", "/home/labDirectory/part2.txt", and "/home/labDirectory/pat3.txt" accordingly.

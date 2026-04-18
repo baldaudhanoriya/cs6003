@@ -1,0 +1,27 @@
+Activity-1: Network Tab of Firefox developer tool
+
+Objective: Learn usage of network inspector of firefox developer tool
+
+Problem Statement:
+
+When you attempt this activity, the cLab app will start a container with a web application running at http://localhost:30000. You can access the site via your web browser. Use Login credentials: "Laksh:SecretPwd!"
+
+This is a demonstration of the network tab of the firefox developer tool. Look at the questions below and answer the questions by opening the relevant page and network tab for that page in Firefox Devtools (right click and Inspect element or Ctrl + Shift + I or F12 on Windows and Linux, or Cmd + Opt + I on macOS). You can use the dustbin icon to clear things, use the refresh circle (next to URL bar) to reload and disable cache to ensure nothing is being served locally.
+
+1. How many successful http requests were made when the `login` page was loaded for the first time (do not include "favicon.ico")? Write the answer in `login_http_nos.txt`.
+
+2. What was the endpoint which failed on `user` page (do not consider favicon.ico here also)? Write the answer in `failed_endpoint.txt`
+
+3. What was the status code for above? Write the answer in `failed_status_code.txt`
+
+4. Edit and resend the request of "failed-endpoint" where you have to edit the "User-Agent" header value to "Secret Agent 007" and you also need to add a new header with key "X-Secret" and value "Bond007". Write the flag you get in `flag.txt`
+
+5. What was the status code for `logout` endpoint? Write the answer in `logout_status_code.txt`
+
+Submission
+
+Enter the answers in the relevant files and click evaluate to grade your solution. Post this, make a submission, select local directory and submit.
+
+Reference: 
+
+https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/index.html

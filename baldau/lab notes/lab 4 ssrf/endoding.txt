@@ -1,0 +1,4 @@
+what worked: http://2130706433:30000/v1/%2561dmin
+
+how to encode: A:%41, a%61
+Double-encode = prefix %25 to the normal encoding: a: %2561

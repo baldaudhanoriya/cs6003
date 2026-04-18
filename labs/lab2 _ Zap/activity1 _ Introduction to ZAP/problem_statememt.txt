@@ -1,0 +1,17 @@
+Activity-1: Introduction to ZAP
+
+Objective: Setup ZAP and ensure it is working properly.
+
+Problem Statement:
+
+When you attempt this activity, the cLab app will start two services in a container. One is the ZAP service running at http://localhost:30004/zap/ and another is a web application running at http://websec-bodhi.duckdns.org:30000. You can access them both via your web browser. 
+
+The goal is to setup FoxyProxy (that will direct browser traffic to ZAP for analysis) and also ZAP service to be able to see this traffic.
+
+How to do this? See reference material below. There is no autograding for this exercise. If you see the traffic like in the figure shown below, your task is done.
+
+
+
+Guidance:
+
+See https://docs.google.com/document/d/1ymE3-YQDYiWPAzvrKNeOoyB0mfOj9lsKYmsadCCKhH0/edit#heading=h.aczyuw2yex2w

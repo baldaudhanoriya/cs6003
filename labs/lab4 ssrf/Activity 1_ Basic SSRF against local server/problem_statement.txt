@@ -1,0 +1,31 @@
+Activity 1: Basic SSRF against local server
+
+Activity 1: Basic SSRF against local server
+Objective:  Access admin page present on local server and abuse its functionality
+
+Problem Statement:
+
+When you attempt this activity, the cLab app will start a container with a web application running at http://localhost:30000. You can access the site via your web browser. Use Login credentials: "Laksh:SecretPwd!"
+
+The website has an SSRF vulnerability. Find where the vulnerability is and abuse it to visit an admin panel hosted on the local server(http://localhost:30000/v1/admin). Now how do you know the URL of this admin panel? Assume you obtained it by guessing or through some prior information disclosure attack. In the admin panel, you will notice that you can add/delete users for the website. Extend the attack further and delete user "Neha"
+
+For extra fun, try adding a new user as well.
+
+Guidance:
+
+
+
+A few hints to help you out are as below: 
+
+First, directly visit the admin panel by typing this URL in the browser. You will notice that access is forbidden as it should. 
+Login with provided credentials and navigate the website to see if there is any action that is vulnerable to SSRF. For this, while navigating, you also need to use the Page Inspector tool to see what requests are being made to which URLs/APIs (internal or external) due to the action.
+Once you identify the right endpoint that looks vulnerable to SSRF, replace the URL with the admin URL and see if you can access the page. You can do this editing via Page Inspector itself. Post editing be sure to redo the action/resend, so the request is made to the modified URL.
+If you are successful, you should now be able to see the admin page. Again explore this page via page inspector to see how you can delete a user. 
+Do click on the delete button on the admin page. Again you will notice that this action is forbidden since you directly cannot perform such actions. You again need to leverage the trust of the local server to perform it for you via SSRF. Once you determine the right URL for delete, go back to the action that was vulnerable to SSRF and use this URL there. 
+Perform the action and verify that the user is indeed deleted. You will get a flag once you successfully delete the user. Submit this flag.
+As an extra, based on these findings, try to add a new user. A bit more complicated, but boils down to constructing the right URL based on exploring the add new user page. Note, this gives you no extra flag and is optional to do.
+Submission:
+
+Submit the URL you used to delete the user in the exploit.txt file.
+Submit the flag in flag.txt available in "/home/labDirectory".
+Click evaluate to verify the submissions. Post this, make a submission, select local directory and submit.

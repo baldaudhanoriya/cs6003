@@ -1,0 +1,32 @@
+Activity-2: Scanning web-application using ZAP
+
+Objective: Use ZAP to perform vulnerability scan over both a normal website without authentication and one that requires authentication i.e. user login. Generate relevant reports of the scan for analysis.
+Problem Statement:
+
+When you attempt this activity, the cLab app will start three services in a container. One is the ZAP service running at http://localhost:30004/zap/ , one is a web application running at http://websec-bodhi.duckdns.org:30000 without authentication and one is the web application running at http://websec-bodhi.duckdns.org:30001/ with authentication. You can access them all via your web browser. 
+
+Ensure Foxyproxy is set up correctly to direct all traffic of the web applications to ZAP. Note: we have done this as part of activity 1, though here we have two web apps. This means you may have to add two patterns.
+
+As mentioned, your job is to do a vulnerability scan for both the web applications and generate a scan report and upload the same. Upload the report under report.html for part-1 (no authentication) and part-2 (with authentication). For part-2, you can use username:password as Laksh:SecretPwd! (! is part of the password)
+
+Guidance:
+
+See https://docs.google.com/document/d/1weHw4zHzpQf-F3opMPlodW5PWfYIGnNr9rhRt3t2oI0/edit#heading=h.1bhjazp36qhv
+
+Submission:
+
+Submit the generated report for http://websec-bodhi.duckdns.org:30000 in "/home/labDirectory/part1/report.html
+
+Submit the generated report for http://websec-bodhi.duckdns.org:30001 in "/home/labDirectory/part2/report.html
+
+And click evaluate to verify the submissions. Post this, make a submission, select local directory and submit.
+
+References:
+
+https://www.zaproxy.org/getting-started/
+
+https://www.triad.co.uk/news/owasp-zap/
+
+https://medium.com/@lexuspaigelott/hands-on-lab-penetration-testing-with-owasp-zap-941df55b6505
+
+https://medium.com/@secureica/authenticated-scan-using-owasp-zap-f0a71dafe41

@@ -1,0 +1,7 @@
+path traversal
+/etc/./passwd
+/etc//passwd
+/etc/passwd%00
+%2Fetc%2Fpasswd
+/etc%2fpasswd
+/%65%74%63/%70%61%73%73%77%64

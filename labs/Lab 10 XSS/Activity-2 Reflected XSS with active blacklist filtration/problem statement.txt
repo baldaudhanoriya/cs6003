@@ -1,0 +1,32 @@
+Activity-2: Reflected XSS with active blacklist filtration
+
+
+Objective: Overcome a blacklist based defence to launch reflected XSS attack.
+
+
+
+Problem Statement:
+
+When you attempt this activity, the cLab app will start a container with a web application running at http://localhost:30000. You can access the site via your web browser. Use Login credentials: "Laksh:SecretPwd!"
+
+This activity is very similar to Part-1 of earlier activity. Enter any course and then participants. This page has a search feature. Exploit this search feature to launch an XSS attack, where an alert box with the words "hacked" will pop for the victim when he/she visits the URL. Your task is to construct an appropriate URL and specify it in the exploit server. Post submit, you should get a flag.
+
+
+
+However the web application filters blacklisted words and characters. Words removed by application: script, alert. Characters converted to HTML encoding by application: <, >, "
+
+
+
+Guidance:
+
+First, understand the defense i.e. proceed with the exploit as in part-1 of earlier activity. Carefully observe what is being printed to determine what the server is doing. You will notice that some words are being deleted, while some characters are html encoded.
+You somehow have to ensure that in spite of deleting, the relevant words appear, and somehow ensure the server does not see special characters so that they are not encoded.
+
+
+Submission:
+
+
+
+Once you get the flag, submit it via "/home/labDirectory/flag.txt"
+
+Also submit the exploit via "/home/labDirectory/exploit.txt"

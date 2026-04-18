@@ -1,0 +1,26 @@
+Activity-1: Simple Path Traversal
+Objective: Obtain sensitive information via path traversal with no safeguards
+
+Problem Statement:
+
+
+
+When you attempt this activity, the cLab app will start a container with a web application running at http://localhost:30000. You can access the site via your web browser. Use Login credentials: "Laksh:SecretPwd!"
+
+This website has a simple path traversal vulnerability. Leverage the vulnerability to read the "/etc/passwd" file and display it on the web page. Once the file is displayed, you will get a secret flag.
+
+
+
+Guidance:
+
+A few hints to help you out are as below:
+
+You should normally navigate through the entire website to find the vulnerable page, however to make things faster, the vulnerability is in the course details page. So, explore only this page
+Use firefox page inspector to explore this page
+To launch the vulnerability, you need to identify the right field in that page and edit it to the right value that launches the attack and relaunch the request. All this you can do via the page inspector tool itself.
+Submission:
+
+Submit the payload you used to read the "/etc/passwd" file in exploit.txt
+Submit the flag in flag.txt available in "/home/labDirectory".
+Click evaluate to verify the submissions. Post this, make a submission, select local directory and submit.
+

